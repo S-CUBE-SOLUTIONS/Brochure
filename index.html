@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S-Cube Solutions</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    background:#071a33;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+    width:210mm;
+    height:297mm;
+    margin:0 auto 20px auto;
+    background:#0b1f3a;
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+
+    /* SAME SPACING EVERYWHERE */
+    padding:
+        14mm   /* top */
+        12mm   /* right */
+        24mm   /* bottom for footer safety */
+        12mm;  /* left */
+
+    display:flex;
+    flex-direction:column;
+}
+
+.page:last-child{
+    page-break-after:auto;
+}
+
+/* GOLD BORDER */
+
+.page::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:2px solid #c9a74d;
+    pointer-events:none;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+========================================================= */
+
+.page-content{
+    flex:1;
+    width:100%;
+    position:relative;
+    z-index:2;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.logo{
+    width:145px;
+    height:145px;
+    object-fit:contain;
+    background:white;
+    border-radius:50%;
+    padding:10px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:50px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+.tagline{
+    color:#d6b45b;
+    font-size:24px;
+    font-weight:600;
+    line-height:1.6;
+    max-width:90%;
+    margin-bottom:20px;
+}
+
+.intro{
+    max-width:92%;
+    font-size:16px;
+    line-height:1.9;
+    opacity:0.95;
+    margin-bottom:24px;
+}
+
+/* =========================================================
+   HIGHLIGHT GRID
+========================================================= */
+
+.highlight-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.highlight-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:16px;
+    padding:22px;
+    text-align:left;
+}
+
+.highlight-box i{
+    color:#d6b45b;
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.highlight-box h4{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.highlight-box ul{
+    padding-left:18px;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.conclusion{
+    margin-top:22px;
+    font-size:15px;
+    opacity:0.92;
+}
+
+/* =========================================================
+   TITLES
+========================================================= */
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:26px;
+}
+
+.section-title::after{
+    content:"";
+    width:90px;
+    height:3px;
+    background:#d6b45b;
+    display:block;
+    margin:12px auto 0;
+}
+
+/* =========================================================
+   PRODUCTS GRID
+========================================================= */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    column-gap:12px;
+
+    /* VERTICAL SPACING */
+    row-gap:18px;
+}
+
+.card-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:14px;
+    padding:18px 14px;
+    text-align:center;
+
+    min-height:175px;
+}
+
+/* ICON BOX */
+
+.clipart-box{
+    width:68px;
+    height:68px;
+    background:#13284a;
+    border-radius:16px;
+    margin:0 auto 14px auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.clipart-box i{
+    color:#d6b45b;
+    font-size:28px;
+}
+
+/* PRODUCT CONTENT */
+
+.card-box h6{
+    color:#d6b45b;
+    font-size:15px;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.card-box ul{
+    padding-left:18px;
+    text-align:left;
+    font-size:11px;
+    line-height:1.7;
+}
+
+/* =========================================================
+   PAGE 3 HR SECTION
+========================================================= */
+
+.hr-layout{
+    display:grid;
+
+    /* IDENTICAL BALANCED LAYOUT */
+    grid-template-columns:55% 41%;
+
+    gap:20px;
+    align-items:start;
+}
+
+/* FOUNDER */
+
+.founder-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+}
+
+.founder-img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid #d6b45b;
+    margin-bottom:16px;
+}
+
+.founder-card h4{
+    color:#d6b45b;
+    font-size:24px;
+    margin-bottom:14px;
+}
+
+.founder-card p{
+    text-align:left;
+    font-size:12px;
+    line-height:1.8;
+    margin-bottom:14px;
+    opacity:0.95;
+}
+
+/* LINKEDIN */
+
+.linkedin-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    background:#0a66c2;
+    color:white;
+    text-decoration:none;
+
+    padding:10px 18px;
+    border-radius:40px;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+/* RIGHT STACK */
+
+.solution-stack{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.solution-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:16px;
+    padding:16px;
+}
+
+.solution-box i{
+    color:#d6b45b;
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.solution-box h5{
+    font-size:17px;
+    margin-bottom:6px;
+}
+
+.solution-box p{
+    font-size:12px;
+    line-height:1.6;
+    opacity:0.95;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+    width:100%;
+
+    border-top:1px solid rgba(255,255,255,0.15);
+
+    margin-top:auto;
+    padding-top:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    font-size:12px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* FOOTER ITEMS */
+
+.footer-section{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.footer i{
+    color:#d6b45b;
+}
+
+.footer a{
+    color:white;
+    text-decoration:none;
+}
+
+/* PRINT BUTTON */
+
+.print-btn{
+    background:#d6b45b;
+    color:#0b1f3a;
+    border:none;
+
+    padding:8px 16px;
+    border-radius:30px;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:900px){
+
+    .page{
+        width:100%;
+        height:auto;
+        min-height:auto;
+        padding:24px;
+    }
+
+    .highlight-grid,
+    .products-grid,
+    .hr-layout{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .tagline{
+        font-size:20px;
+    }
+
+    .intro{
+        font-size:14px;
+    }
+
+    .footer{
+        flex-direction:column;
+        gap:10px;
+        align-items:flex-start;
+    }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print{
+
+    @page{
+        size:A4 portrait;
+        margin:0;
+    }
+
+    html,
+    body{
+        width:210mm;
+        background:white;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+    }
+
+    .page{
+        width:210mm;
+        height:297mm;
+
+        margin:0;
+        overflow:hidden;
+
+        page-break-after:always;
+
+        /* EXACT SAME SPACING AS SCREEN */
+        padding:
+            14mm
+            12mm
+            24mm
+            12mm;
+
+        display:flex;
+        flex-direction:column;
+    }
+
+    .page:last-child{
+        page-break-after:auto;
+    }
+
+    /* KEEP PAGE 2 3 PER ROW */
+
+    .products-grid{
+        display:grid !important;
+        grid-template-columns:repeat(3,1fr) !important;
+        column-gap:12px !important;
+        row-gap:18px !important;
+    }
+
+    /* KEEP SAME PAGE 3 ALIGNMENT */
+
+    .hr-layout{
+        grid-template-columns:55% 41% !important;
+        gap:20px !important;
+    }
+
+    /* FIX OVERFLOW */
+
+    .founder-card{
+        padding:18px;
+    }
+
+    .founder-img{
+        width:155px;
+        height:155px;
+    }
+
+    .founder-card p{
+        font-size:11.5px;
+        line-height:1.7;
+    }
+
+    .solution-box{
+        padding:14px;
+    }
+
+    .solution-box p{
+        font-size:11px;
+        line-height:1.5;
+    }
+
+    /* IDENTICAL FOOTER */
+
+    .footer{
+        margin-top:auto;
+        padding-top:12px;
+        font-size:12px;
+    }
+
+    /* REMOVE PRINT BUTTON ONLY */
+
+    .print-area{
+        display:none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+
+<div class="page">
+
+<div class="hero">
+
+    <img
+    src="./assets/images/logo.jpg"
+    alt="logo" class="logo">
+
+<h1>S-CUBE SOLUTIONS</h1>
+
+<div class="tagline">
+Your Trusted Partner in Printing, Branding & Workforce Solutions
+</div>
+
+<div class="intro">
+S-Cube Solutions helps schools and businesses simplify HR management while maintaining professional branding and printing support — all through one reliable service platform.
+</div>
+
+<div class="highlight-grid">
+
+<div class="highlight-box">
+
+<i class="fas fa-users"></i>
+
+<h4>HRMS & HR Services</h4>
+
+<ul>
+<li>Attendance & Leave Tracking</li>
+<li>Payroll & Employee Records</li>
+<li>Complete Online HRMS</li>
+<li>End-to-End HR Support</li>
+<li>Microsoft Data Encryption</li>
+</ul>
+
+</div>
+
+<div class="highlight-box">
+
+<i class="fas fa-print"></i>
+
+<h4>Printing & Branding</h4>
+
+<ul>
+<li>ID Cards & Lanyards</li>
+<li>Certificates & Report Cards</li>
+<li>Business & Birthday Cards</li>
+<li>Institutional Branding Materials</li>
+<li>Customized Printing Solutions</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="conclusion">
+Reliable solutions designed for modern schools, institutions, and growing businesses.
+</div>
+
+</div>
+
+<div class="footer">
+
+<div class="footer-section">
+<i class="fas fa-phone"></i>
+<span>+91 8919613535</span>
+</div>
+
+<div class="footer-section">
+<i class="fas fa-globe"></i>
+<a href="https://www.scubeai.com">www.scubeai.com</a>
+</div>
+
+<div class="footer-section print-area">
+<button onclick="window.print()" class="print-btn">
+<i class="fas fa-print"></i>
+Print / Save PDF
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="page">
+
+<h2 class="section-title">
+Printing & Branding Solutions
+</h2>
+
+<div class="products-grid">
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-id-card"></i></div>
+<h6>ID Cards</h6>
+<ul>
+<li>Secure Identity Solutions</li>
+<li>Premium Print Finish</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-ribbon"></i></div>
+<h6>Lanyards</h6>
+<ul>
+<li>Custom Branded Designs</li>
+<li>Durable Material Quality</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-award"></i></div>
+<h6>Certificates</h6>
+<ul>
+<li>Professional Printing</li>
+<li>Customized Designs</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-file-lines"></i></div>
+<h6>Report Cards</h6>
+<ul>
+<li>Academic Print Solutions</li>
+<li>School Custom Formats</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-address-card"></i></div>
+<h6>Business Cards</h6>
+<ul>
+<li>Corporate Identity Design</li>
+<li>Premium Finishing</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-cake-candles"></i></div>
+<h6>Birthday Cards</h6>
+<ul>
+<li>Creative Greeting Designs</li>
+<li>Customized Printing</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-book"></i></div>
+<h6>Diaries</h6>
+<ul>
+<li>Professional Branding</li>
+<li>Daily Utility Products</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-folder"></i></div>
+<h6>Files & Folders</h6>
+<ul>
+<li>Organized Document Storage</li>
+<li>Professional Presentation</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-key"></i></div>
+<h6>Keychains</h6>
+<ul>
+<li>Custom Accessories</li>
+<li>Compact & Useful</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-newspaper"></i></div>
+<h6>Brochures</h6>
+<ul>
+<li>Brand Promotion Materials</li>
+<li>High Quality Printing</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-socks"></i></div>
+<h6>Socks</h6>
+<ul>
+<li>Uniform Matching</li>
+<li>Comfortable Wear</li>
+</ul>
+</div>
+
+<div class="card-box">
+<div class="clipart-box"><i class="fas fa-user-tie"></i></div>
+<h6>Belts</h6>
+<ul>
+<li>Uniform Accessories</li>
+<li>Durable Finish</li>
+</ul>
+</div>
+
+</div>
+
+<div class="footer">
+
+<div class="footer-section">
+<i class="fas fa-phone"></i>
+<span>+91 8919613535</span>
+</div>
+
+<div class="footer-section">
+<i class="fas fa-globe"></i>
+<a href="https://www.scubeai.com">www.scubeai.com</a>
+</div>
+
+<div class="footer-section print-area">
+<button onclick="window.print()" class="print-btn">
+<i class="fas fa-print"></i>
+Print / Save PDF
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+
+<div class="page">
+
+<h2 class="section-title">
+HRMS & Workforce Solutions
+</h2>
+
+<div class="hr-layout">
+
+<div class="founder-card">
+
+    <img
+    src="./assets/images/Shiva.jpeg"
+    class="founder-img">
+
+<h4>K. Shiva Krishna</h4>
+
+<div style="text-align:left; line-height:1.9;">
+
+    <p>
+    With 18+ years of experience in Strategic HRM, K. Shiva Krishna worked with organizations across multiple industries and witnessed a common challenge — managing people, hiring, HR processes, and workforce systems was becoming increasingly complicated and time consuming.
+    </p>
+    
+    <p>
+    While working closely with businesses across South India, he realized many institutions needed simple, reliable, and organized HR solutions along with professional printing and branding support under one trusted partner.
+    </p>
+    
+    <p>
+    This vision led to the creation of <strong>S-Cube Solutions</strong> — built to simplify HRMS, workforce support, printing, and branding through practical technology, secure systems, and human-centered service. The goal is simple: help organizations stay organized, work smarter, and grow with confidence.
+    </p>
+    
+    </div>
+
+<a href="https://www.linkedin.com/in/shiva-krishna-37b60937/?skipRedirect=true"
+target="_blank"
+class="linkedin-btn">
+
+<i class="fab fa-linkedin"></i>
+Connect on LinkedIn
+
+</a>
+
+</div>
+
+<div class="solution-stack">
+
+<div class="solution-box">
+
+<i class="fas fa-users"></i>
+
+<h5>Complete Online HRMS</h5>
+
+<p>
+Manage attendance, payroll, employee records, and leave systems through one centralized platform.
+</p>
+
+</div>
+
+<div class="solution-box">
+
+<i class="fas fa-briefcase"></i>
+
+<h5>End-to-End HR Services</h5>
+
+<p>
+Structured workforce support designed for schools, institutions, and growing businesses.
+</p>
+
+</div>
+
+<div class="solution-box">
+
+<i class="fas fa-print"></i>
+
+<h5>Printing & Branding Support</h5>
+
+<p>
+Professional identity materials and customized institutional printing solutions.
+</p>
+
+</div>
+
+<div class="solution-box">
+
+<i class="fas fa-shield-halved"></i>
+
+<h5>Microsoft Data Encryption</h5>
+
+<p>
+Secure handling of employee and institutional information through protected systems.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<div class="footer-section">
+<i class="fas fa-phone"></i>
+<span>+91 8919613535</span>
+</div>
+
+<div class="footer-section">
+<i class="fas fa-globe"></i>
+<a href="https://www.scubeai.com">www.scubeai.com</a>
+</div>
+
+<div class="footer-section print-area">
+<button onclick="window.print()" class="print-btn">
+<i class="fas fa-print"></i>
+Print / Save PDF
+</button>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
